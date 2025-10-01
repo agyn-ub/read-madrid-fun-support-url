@@ -3,128 +3,385 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Madrid Fan Quiz - Test Your Knowledge of Los Blancos</title>
-    <meta name="description" content="Test your knowledge of Real Madrid with our ultimate fan quiz. 15 challenging questions about Los Blancos. Sign in with Apple and track your progress.">
+    <title>Real Madrid Fan Quiz - Test Your Knowledge</title>
+    <meta name="description" content="Test your knowledge of Real Madrid with our ultimate fan quiz. 15 challenging questions about Los Blancos.">
     
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Real Madrid Fan Quiz">
-    <meta property="og:description" content="Test your knowledge of Real Madrid with 15 challenging questions. The ultimate quiz for Los Blancos fans!">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourdomain.com">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1A1A1C;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav {
+            background: #003f7f;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #FEBE10;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #003f7f, #001e3f);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .app-button {
+            display: inline-block;
+            background: #FEBE10;
+            color: #003f7f;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .app-button:hover {
+            transform: translateY(-2px);
+            transition: transform 0.2s;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #FEBE10;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature p {
+            color: white;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #E5E5E7;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #003f7f;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #FEBE10;
+        }
+
+        .step {
+            background: #F5F5F7;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+
+        .step h3 {
+            color: #003f7f;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq h3 {
+            color: #003f7f;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq p {
+            color: #6E6E73;
+            margin-bottom: 1rem;
+        }
+
+        .contact-box {
+            background: #003f7f;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .contact-box a {
+            color: #FEBE10;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .privacy-section {
+            margin-bottom: 2rem;
+        }
+
+        .privacy-section h3 {
+            color: #003f7f;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .privacy-section ul {
+            margin-left: 1.5rem;
+            color: #6E6E73;
+        }
+
+        .privacy-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #003f7f;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .disclaimer {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Header Navigation -->
-    <header class="header">
-        <nav class="nav container">
-            <div class="nav-brand">
-                <a href="/" class="logo">Real Madrid Fan Quiz</a>
-            </div>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="/" class="nav-link active">Home</a></li>
-                <li><a href="/support.html" class="nav-link">Support</a></li>
-                <li><a href="/privacy.html" class="nav-link">Privacy Policy</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+    </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <div id="home" class="hero">
         <div class="container">
-            <div class="hero-content">
-                <div class="app-icon">
-                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="120" height="120" rx="24" fill="#003f7f"/>
-                        <path d="M60 20L65 35L80 35L68 45L73 60L60 50L47 60L52 45L40 35L55 35L60 20Z" fill="#FEBE10"/>
-                        <text x="60" y="85" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">QUIZ</text>
-                    </svg>
+            <h1>Real Madrid Fan Quiz</h1>
+            <p class="subtitle">Test Your Knowledge of Los Blancos</p>
+            <a href="#" class="app-button">Coming Soon to App Store</a>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>15 Questions</h3>
+                    <p>Challenging quiz about Real Madrid</p>
                 </div>
-                <h1 class="hero-title">Real Madrid Fan Quiz</h1>
-                <p class="hero-subtitle">Test Your Knowledge of Los Blancos</p>
-                <a href="#" class="btn-primary">
-                    <svg class="apple-logo" width="20" height="24" viewBox="0 0 20 24" fill="currentColor">
-                        <path d="M15.7 5.5c.8 0 1.6-.3 2.2-.9.6-.6.9-1.4.9-2.2 0-.1 0-.2 0-.3-.2 0-.4.1-.6.1-.8.1-1.5.5-2 1.1-.4.5-.8 1.2-.8 2 0 .1 0 .2 0 .2h.3zM13.2 24c1.1 0 1.6-.7 3-1.7.8-.7 1.5-1.6 2-2.7.2-.4.3-.8.4-1.2-.1 0-.2-.1-.3-.1-1.4-.5-2.3-2-2.3-3.6 0-1.5.8-2.8 2.1-3.4.1 0 .2-.1.2-.1-.1-.1-.2-.3-.3-.4-.7-.9-1.7-1.4-2.8-1.4-.6 0-1.2.1-1.7.3-.4.2-.8.3-1.2.3s-.8-.1-1.2-.3c-.5-.2-1-.3-1.6-.3C7.5 9.4 5.7 10.7 4.8 12.7c-.5 1.1-.7 2.2-.7 3.4 0 2.4.8 4.9 2.3 6.9.7.9 1.5 1.6 2.4 2 .4.2.9.3 1.3.3.4 0 .8-.1 1.2-.2.4-.1.8-.2 1.2-.2s.8.1 1.2.2c.4.1.8.2 1.2.2l.3-.1z"/>
-                    </svg>
-                    Coming Soon to App Store
-                </a>
+                <div class="feature">
+                    <h3>Secure Sign In</h3>
+                    <p>Sign in with Apple ID</p>
+                </div>
+                <div class="feature">
+                    <h3>Track Progress</h3>
+                    <p>Monitor your scores</p>
+                </div>
+                <div class="feature">
+                    <h3>Beautiful Theme</h3>
+                    <p>Real Madrid colors</p>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <h2 class="section-title">Game Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <circle cx="24" cy="24" r="20" stroke="#FEBE10" stroke-width="2"/>
-                            <text x="24" y="30" font-family="Arial" font-size="20" font-weight="bold" fill="#003f7f" text-anchor="middle">15</text>
-                        </svg>
-                    </div>
-                    <h3>15 Challenging Questions</h3>
-                    <p>Test your knowledge with carefully crafted questions about Real Madrid's history, players, and achievements.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <rect x="8" y="12" width="32" height="24" rx="4" stroke="#FEBE10" stroke-width="2"/>
-                            <circle cx="24" cy="24" r="6" fill="#003f7f"/>
-                            <path d="M24 8v4M24 36v4" stroke="#003f7f" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3>Secure Sign in with Apple</h3>
-                    <p>Your privacy matters. Sign in securely with your Apple ID to save progress and compete with friends.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <path d="M12 28l8 8L36 16" stroke="#FEBE10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3>Track Your Progress</h3>
-                    <p>Monitor your performance, see your best scores, and improve your Real Madrid knowledge over time.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <path d="M24 8l4 12h12l-10 7 4 12-10-7-10 7 4-12-10-7h12l4-12z" fill="#FEBE10"/>
-                        </svg>
-                    </div>
-                    <h3>Beautiful Real Madrid Theme</h3>
-                    <p>Immerse yourself in the iconic navy blue and gold colors of Los Blancos while you play.</p>
-                </div>
+    <div class="container">
+        <!-- Support Section -->
+        <section id="support">
+            <h2>Support</h2>
+            
+            <h3>How to Play</h3>
+            <div class="step">
+                <h3>Step 1: Sign In</h3>
+                <p>Use your Apple ID to sign in securely</p>
             </div>
-        </div>
-    </section>
+            <div class="step">
+                <h3>Step 2: Start Quiz</h3>
+                <p>Tap "Start Quiz" to begin the challenge</p>
+            </div>
+            <div class="step">
+                <h3>Step 3: Answer Questions</h3>
+                <p>Answer 15 questions about Real Madrid</p>
+            </div>
+            <div class="step">
+                <h3>Step 4: See Your Score</h3>
+                <p>Check your performance and improve</p>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Frequently Asked Questions</h3>
+            
+            <div class="faq">
+                <h3>Is this app official?</h3>
+                <p>No, this app is created by fans for fans and is not officially affiliated with Real Madrid C.F.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Why do I need to sign in?</h3>
+                <p>Sign in with Apple provides a secure way to save your progress and ensures a personalized experience.</p>
+            </div>
+
+            <div class="faq">
+                <h3>How are questions selected?</h3>
+                <p>Questions are randomly shuffled from our database to provide a fresh experience each time.</p>
+            </div>
+
+            <div class="faq">
+                <h3>Can I play offline?</h3>
+                <p>No, an internet connection is required for authentication.</p>
+            </div>
+
+            <div class="contact-box">
+                <h3>Contact Us</h3>
+                <p>For support, questions, or feedback:</p>
+                <a href="mailto:agyn.bolatov.1992@gmail.com">agyn.bolatov.1992@gmail.com</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">We aim to respond within 48 hours</p>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Section -->
+        <section id="privacy">
+            <h2>Privacy Policy</h2>
+            <p style="color: #6E6E73; margin-bottom: 2rem;">Last Updated: December 2024</p>
+            
+            <div class="privacy-section">
+                <h3>1. Information We Collect</h3>
+                <p>We collect minimal information necessary for app functionality:</p>
+                <ul>
+                    <li>Apple ID authentication data (handled by Apple)</li>
+                    <li>Quiz scores and progress (stored locally)</li>
+                    <li>No personal information is collected or stored by us</li>
+                </ul>
+
+                <h3>2. How We Use Information</h3>
+                <ul>
+                    <li>Authentication: To provide secure sign-in</li>
+                    <li>Game Progress: To track your quiz performance</li>
+                    <li>We do NOT sell, trade, or transfer your information to third parties</li>
+                </ul>
+
+                <h3>3. Data Storage</h3>
+                <ul>
+                    <li>Authentication handled by Apple's secure services</li>
+                    <li>Quiz progress stored using Firebase Authentication</li>
+                    <li>No personal data stored on our servers</li>
+                </ul>
+
+                <h3>4. Third-Party Services</h3>
+                <p>This app uses:</p>
+                <ul>
+                    <li>Apple Sign In - <a href="https://www.apple.com/legal/privacy/" target="_blank" style="color: #003f7f;">Apple's Privacy Policy</a></li>
+                    <li>Firebase Authentication - <a href="https://policies.google.com/privacy" target="_blank" style="color: #003f7f;">Google's Privacy Policy</a></li>
+                </ul>
+
+                <h3>5. Children's Privacy</h3>
+                <p>This app is suitable for all ages. We do not knowingly collect personal information from children under 13.</p>
+
+                <h3>6. Data Security</h3>
+                <p>We use industry-standard security measures to protect your information. Authentication is handled by Apple's secure infrastructure.</p>
+
+                <h3>7. Your Rights</h3>
+                <p>You can:</p>
+                <ul>
+                    <li>Sign out at any time</li>
+                    <li>Request data deletion by contacting us</li>
+                    <li>View your quiz scores within the app</li>
+                </ul>
+
+                <h3>8. Changes to Privacy Policy</h3>
+                <p>We may update this policy. Changes will be posted on this page with an updated date.</p>
+
+                <h3>9. Contact Us</h3>
+                <p>For privacy concerns: <a href="mailto:agyn.bolatov.1992@gmail.com" style="color: #003f7f;">agyn.bolatov.1992@gmail.com</a></p>
+            </div>
+        </section>
+    </div>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024 Real Madrid Fan Quiz. All rights reserved.</p>
-                <nav class="footer-nav">
-                    <a href="/support.html">Support</a>
-                    <span class="separator">|</span>
-                    <a href="/privacy.html">Privacy Policy</a>
-                </nav>
-                <p class="disclaimer">This app is created by fans for fans and is not officially affiliated with Real Madrid C.F.</p>
-            </div>
-        </div>
+    <footer>
+        <p>&copy; 2024 Real Madrid Fan Quiz. All rights reserved.</p>
+        <p class="disclaimer">This app is created by fans for fans and is not officially affiliated with Real Madrid C.F.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
